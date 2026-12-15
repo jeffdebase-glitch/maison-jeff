@@ -1,0 +1,2 @@
+/* Simulation only. No network or credentials. */
+(function(w){var listeners=[],state={};w.Maison={mode:'simulation',send:function(device,action,value){var event={device:device,action:action,value:value,simulated:true};state[device]=event;for(var i=0;i<listeners.length;i++)listeners[i](event);return event;},subscribe:function(fn){listeners.push(fn);},last:function(device){return state[device]||null;}};})(window);
